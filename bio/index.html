@@ -73,9 +73,13 @@
   .grupo+.grupo{border-top:1px solid rgba(255,255,255,.09)}
   .grupo:hover{background:rgba(255,255,255,.04)}
   .grupo:focus-visible{outline:3px solid #e8892a;outline-offset:-3px}
-  .grupo .band{width:34px;height:24px;border-radius:4px;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
-  .grupo .band svg{display:block;width:100%;height:100%}
-  .grupo .gl{width:34px;display:flex;justify-content:center;flex-shrink:0}
+  .grupo{gap:16px;padding:18px}
+  .bandeiras{position:relative;width:58px;height:40px;flex-shrink:0}
+  .band{position:absolute;left:0;top:0;width:58px;height:40px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 6px 14px rgba(0,0,0,.35)}
+  .band svg{display:block;width:100%;height:100%}
+  .bandeiras.duas .band{width:46px;height:32px}
+  .bandeiras.duas .band.atras{left:12px;top:8px;opacity:.95}
+  .gl{width:58px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(214,189,138,.08);box-shadow:0 0 0 1px rgba(214,189,138,.35)}
   .grupo b{display:block;font-size:17px;font-weight:700;line-height:1.25}
   .grupo span.d{display:block;margin-top:3px;font-size:13.5px;color:#a9b8c9}
   @media (prefers-reduced-motion:reduce){.grupos{animation:none}.vip .seta{transition:none}}
@@ -117,15 +121,18 @@
       </summary>
       <div class="grupos">
         <a class="grupo" data-alvo="grupo_goias" href="#" rel="noopener">
-          <span class="band" aria-hidden="true"><svg viewBox="0 0 20 14"><rect width="20" height="14" fill="#007a3d"/><rect y="1.75" width="20" height="1.75" fill="#fcd116"/><rect y="5.25" width="20" height="1.75" fill="#fcd116"/><rect y="8.75" width="20" height="1.75" fill="#fcd116"/><rect y="12.25" width="20" height="1.75" fill="#fcd116"/><rect width="8.5" height="7" fill="#002776"/><g fill="#fff"><circle cx="4.3" cy="1.6" r=".55"/><circle cx="4.3" cy="5.4" r=".55"/><circle cx="2.4" cy="3.4" r=".5"/><circle cx="6.2" cy="3.1" r=".5"/><circle cx="5.2" cy="4.4" r=".35"/></g></svg></span>
+          <span class="bandeiras" aria-hidden="true"><span class="band"><svg viewBox="0 0 20 14" preserveAspectRatio="none"><rect width="20" height="14" fill="#007a3d"/><rect y="1.75" width="20" height="1.75" fill="#fcd116"/><rect y="5.25" width="20" height="1.75" fill="#fcd116"/><rect y="8.75" width="20" height="1.75" fill="#fcd116"/><rect y="12.25" width="20" height="1.75" fill="#fcd116"/><rect width="8.5" height="7" fill="#002776"/><g fill="#fff"><circle cx="4.3" cy="1.6" r=".55"/><circle cx="4.3" cy="5.4" r=".55"/><circle cx="2.4" cy="3.4" r=".5"/><circle cx="6.2" cy="3.1" r=".5"/><circle cx="5.2" cy="4.4" r=".35"/></g></svg></span></span>
           <span><b>Goiânia e região</b><span class="d">Goiânia · Brasília · Uberlândia · Caldas Novas</span></span>
         </a>
         <a class="grupo" data-alvo="grupo_para" href="#" rel="noopener">
-          <span class="band" aria-hidden="true"><svg viewBox="0 0 21 14"><rect width="21" height="14" fill="#d2232a"/><path d="M0 10.5L21 1.2V3.5L0 12.8z" fill="#fff"/><path d="M10.5 4.6l.75 1.55 1.7.2-1.25 1.15.33 1.7-1.53-.85-1.53.85.33-1.7-1.25-1.15 1.7-.2z" fill="#0c3b8d"/></svg></span>
+          <span class="bandeiras duas" aria-hidden="true">
+            <span class="band atras"><svg viewBox="0 0 21 14" preserveAspectRatio="none"><path d="M0 0h21L0 14z" fill="#0058a6"/><path d="M21 0v14H0z" fill="#f7c600"/><path d="M0 11.5L18.5 0H21v2.5L2.5 14H0z" fill="#fff"/><circle cx="10.5" cy="7" r="1.6" fill="#f7c600"/></svg></span>
+            <span class="band"><svg viewBox="0 0 21 14" preserveAspectRatio="none"><rect width="21" height="14" fill="#d2232a"/><path d="M0 10.5L21 1.2V3.5L0 12.8z" fill="#fff"/><path d="M10.5 4.6l.75 1.55 1.7.2-1.25 1.15.33 1.7-1.53-.85-1.53.85.33-1.7-1.25-1.15 1.7-.2z" fill="#0c3b8d"/></svg></span>
+          </span>
           <span><b>Marabá, Carajás e Palmas</b><span class="d">Oportunidades com saídas da região</span></span>
         </a>
         <a class="grupo" data-alvo="grupo_internacional" href="#" rel="noopener">
-          <span class="gl" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d6bd8a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg></span>
+          <span class="gl" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6bd8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg></span>
           <span><b>Viagens internacionais</b><span class="d">Saídas pelo Aeroporto de Guarulhos</span></span>
         </a>
       </div>
