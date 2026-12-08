@@ -82,6 +82,21 @@
   .gl{width:58px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(214,189,138,.08);box-shadow:0 0 0 1px rgba(214,189,138,.35)}
   .grupo b{display:block;font-size:17px;font-weight:700;line-height:1.25}
   .grupo span.d{display:block;margin-top:3px;font-size:13.5px;color:#a9b8c9}
+  .gwrap+.gwrap{border-top:1px solid rgba(255,255,255,.09)}
+  .gwrap .grupo{width:100%;border:0;background:none;font:inherit;cursor:pointer;text-align:left}
+  .grupo[aria-expanded="true"]{background:rgba(214,189,138,.06)}
+  .gform{padding:4px 18px 18px;display:flex;flex-direction:column;gap:10px;background:rgba(214,189,138,.06)}
+  .gform[hidden]{display:none}
+  .gform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  .gtit{margin:0;font-size:13px;color:#d6bd8a;letter-spacing:.04em}
+  .gform label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#c3d2e3}
+  .gform input{min-height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:16px;padding:0 14px}
+  .gform input:focus{outline:none;border-color:#d6bd8a;box-shadow:0 0 0 3px rgba(214,189,138,.2)}
+  .gerr{margin:0;min-height:0;font-size:13px;color:#ffb4a8}
+  .gerr:empty{display:none}
+  .gbtn{min-height:48px;border:0;border-radius:12px;background:linear-gradient(90deg,#c9a24a,#e9cf9b);color:#0b2340;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .gbtn:disabled{opacity:.7;cursor:progress}
+  .gok{margin:0;font-size:14px;color:#e9cf9b;line-height:1.5}
   @media (prefers-reduced-motion:reduce){.grupos{animation:none}.vip .seta{transition:none}}
 </style>
 </head>
@@ -120,21 +135,24 @@
         <svg class="seta" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d6bd8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
       </summary>
       <div class="grupos">
-        <a class="grupo" data-alvo="grupo_goias" href="#" rel="noopener">
+        <div class="gwrap"><button type="button" class="grupo" data-alvo="grupo_goias" data-grupo="goias" aria-expanded="false">
           <span class="bandeiras" aria-hidden="true"><span class="band"><svg viewBox="0 0 20 14" preserveAspectRatio="none"><rect width="20" height="14" fill="#007a3d"/><rect y="1.75" width="20" height="1.75" fill="#fcd116"/><rect y="5.25" width="20" height="1.75" fill="#fcd116"/><rect y="8.75" width="20" height="1.75" fill="#fcd116"/><rect y="12.25" width="20" height="1.75" fill="#fcd116"/><rect width="8.5" height="7" fill="#002776"/><g fill="#fff"><circle cx="4.3" cy="1.6" r=".55"/><circle cx="4.3" cy="5.4" r=".55"/><circle cx="2.4" cy="3.4" r=".5"/><circle cx="6.2" cy="3.1" r=".5"/><circle cx="5.2" cy="4.4" r=".35"/></g></svg></span></span>
           <span><b>Goiânia e região</b><span class="d">Goiânia · Brasília · Uberlândia · Caldas Novas</span></span>
-        </a>
-        <a class="grupo" data-alvo="grupo_para" href="#" rel="noopener">
+        </button>
+        <form class="gform" hidden novalidate><input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><p class="gtit">Para entrar no grupo, informe:</p><label>Nome<input name="nome" type="text" autocomplete="name" maxlength="120" required></label><label>WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16" required></label><p class="gerr" role="alert"></p><button type="submit" class="gbtn">Entrar no grupo</button></form></div>
+        <div class="gwrap"><button type="button" class="grupo" data-alvo="grupo_para" data-grupo="para" aria-expanded="false">
           <span class="bandeiras duas" aria-hidden="true">
             <span class="band atras"><svg viewBox="0 0 21 14" preserveAspectRatio="none"><path d="M0 0h21L0 14z" fill="#0058a6"/><path d="M21 0v14H0z" fill="#f7c600"/><path d="M0 11.5L18.5 0H21v2.5L2.5 14H0z" fill="#fff"/><circle cx="10.5" cy="7" r="1.6" fill="#f7c600"/></svg></span>
             <span class="band"><svg viewBox="0 0 21 14" preserveAspectRatio="none"><rect width="21" height="14" fill="#d2232a"/><path d="M0 10.5L21 1.2V3.5L0 12.8z" fill="#fff"/><path d="M10.5 4.6l.75 1.55 1.7.2-1.25 1.15.33 1.7-1.53-.85-1.53.85.33-1.7-1.25-1.15 1.7-.2z" fill="#0c3b8d"/></svg></span>
           </span>
           <span><b>Marabá, Carajás e Palmas</b><span class="d">Oportunidades com saídas da região</span></span>
-        </a>
-        <a class="grupo" data-alvo="grupo_internacional" href="#" rel="noopener">
+        </button>
+        <form class="gform" hidden novalidate><input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><p class="gtit">Para entrar no grupo, informe:</p><label>Nome<input name="nome" type="text" autocomplete="name" maxlength="120" required></label><label>WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16" required></label><p class="gerr" role="alert"></p><button type="submit" class="gbtn">Entrar no grupo</button></form></div>
+        <div class="gwrap"><button type="button" class="grupo" data-alvo="grupo_internacional" data-grupo="internacional" aria-expanded="false">
           <span class="gl" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d6bd8a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg></span>
           <span><b>Viagens internacionais</b><span class="d">Saídas de Guarulhos (GRU)</span></span>
-        </a>
+        </button>
+        <form class="gform" hidden novalidate><input type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp"><p class="gtit">Para entrar no grupo, informe:</p><label>Nome<input name="nome" type="text" autocomplete="name" maxlength="120" required></label><label>WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="16" required></label><p class="gerr" role="alert"></p><button type="submit" class="gbtn">Entrar no grupo</button></form></div>
       </div>
     </details>
   </nav>
@@ -142,5 +160,24 @@
 <footer><a href="../index.html">waterturismo.com.br</a> · <a href="https://www.instagram.com/water_turismo">@water_turismo</a></footer>
 <script>/* Estatística sem dados pessoais (painel administrativo) */(function(){var E='https://hswthvjlfmnihbtjgeaw.supabase.co/functions/v1/lp-leads';function ev(d){d.acao='evento';d.pagina='/bio';try{var q=new URLSearchParams(location.search);d.marcacao=q.get('origem')||q.get('utm_source')||'';d.referencia=document.referrer||''}catch(e){}var s=JSON.stringify(d);try{if(navigator.sendBeacon&&navigator.sendBeacon(E,new Blob([s],{type:'text/plain'})))return}catch(e){}try{fetch(E,{method:'POST',body:s,keepalive:true,headers:{'Content-Type':'text/plain'}}).catch(function(){})}catch(e){}}if(location.protocol==='https:')ev({evento:'visita'});document.querySelectorAll('[data-alvo]').forEach(function(a){a.addEventListener('click',function(){location.protocol==='https:'&&ev({evento:'clique',alvo:a.getAttribute('data-alvo')})})});})();</script>
 <script>/* Neve no periodo de Natal */(function(){if(!document.documentElement.classList.contains('natal')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.id='neve';c.setAttribute('aria-hidden','true');document.body.insertBefore(c,document.body.firstChild);var x=c.getContext('2d'),r=Math.max(2,window.devicePixelRatio||1),W,H;function t(){W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r}t();addEventListener('resize',t);var s=42;function R(){s=(s*16807)%2147483647;return s/2147483647}var F=[];for(var i=0;i<80;i++)F.push({x:R(),y:R(),v:.03+R()*.06,z:1.5+R()*3,a:6+R()*16,f:.3+R()*.6,p:R()*6.28,o:.35+R()*.55});var t0=performance.now();(function q(){var k=(performance.now()-t0)/1000;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);x.fillStyle='#ffffff';for(var i=0;i<F.length;i++){var e=F[i],y=((e.y*H+k*e.v*H)%(H+20))-10;x.globalAlpha=e.o;x.beginPath();x.arc(e.x*W+Math.sin(k*e.f+e.p)*e.a,y,e.z,0,6.2832);x.fill()}requestAnimationFrame(q)})()})();</script>
+<script>/* Grupo VIP: nome e WhatsApp antes do link do grupo; o contato vai para o Kommo com a etiqueta do grupo */(function(){
+var URL_GRUPOS='https://hswthvjlfmnihbtjgeaw.supabase.co/functions/v1/grupos-vip';
+var dig=function(v){return String(v||'').replace(/\D/g,'')};
+function mascara(v){var d=dig(v).replace(/^55(?=\d{10,11}$)/,'').slice(0,11);if(d.length<=2)return d?'('+d:'';if(d.length<=6)return '('+d.slice(0,2)+') '+d.slice(2);if(d.length<=10)return '('+d.slice(0,2)+') '+d.slice(2,6)+'-'+d.slice(6);return '('+d.slice(0,2)+') '+d.slice(2,7)+'-'+d.slice(7)}
+document.querySelectorAll('.gwrap').forEach(function(w){
+  var b=w.querySelector('.grupo'),f=w.querySelector('.gform'),err=f.querySelector('.gerr'),tel=f.querySelector('[name=telefone]'),btn=f.querySelector('.gbtn');
+  b.addEventListener('click',function(){var abrir=f.hidden;document.querySelectorAll('.gform').forEach(function(o){o.hidden=true});document.querySelectorAll('.gwrap .grupo').forEach(function(o){o.setAttribute('aria-expanded','false')});f.hidden=!abrir;b.setAttribute('aria-expanded',abrir?'true':'false');if(abrir)f.querySelector('[name=nome]').focus()});
+  tel.addEventListener('input',function(){tel.value=mascara(tel.value);err.textContent=''});
+  f.addEventListener('submit',function(e){e.preventDefault();var nome=f.nome.value.trim(),t=dig(tel.value);
+    if(nome.length<2){err.textContent='Informe seu nome.';return}
+    if(!((t.length===11&&t[2]==='9')||t.length===10)){err.textContent='Confira o WhatsApp com DDD.';return}
+    btn.disabled=true;btn.textContent='Enviando…';err.textContent='';
+    fetch(URL_GRUPOS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grupo:b.dataset.grupo,nome:nome,telefone:t,site_web:f.site_web.value})})
+      .then(function(r){return r.json().catch(function(){return{ok:false}})})
+      .then(function(r){if(r.ok&&r.link){btn.textContent='Abrindo o grupo…';location.href=r.link;return}
+        if(r.ok){f.innerHTML='<p class="gok">Recebemos seus dados! Em breve enviaremos o link do grupo pelo seu WhatsApp.</p>';return}
+        btn.disabled=false;btn.textContent='Entrar no grupo';err.textContent=r.erro||'Não foi possível agora. Tente de novo em instantes.'})
+      .catch(function(){btn.disabled=false;btn.textContent='Entrar no grupo';err.textContent='Sem conexão. Confira a internet e tente de novo.'})});
+});})();</script>
 </body>
 </html>
