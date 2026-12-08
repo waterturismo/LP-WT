@@ -25,7 +25,7 @@ a{color:#1c6fb5}a:hover{color:#0b2340}
 @media (max-width: 560px){.vgrid2 > div{grid-column: span 2 !important}}
 </style>
 <style>@media (max-width: 560px){.vgrid2 > div{grid-column: span 2 !important}}</style>
-<style>[hidden]{display:none !important}</style>
+<style>[hidden]{display:none !important}@media (hover:hover){.q-op:hover{border-color:#9fb0c3 !important}.q-op[aria-pressed="true"]:hover{border-color:#0b2340 !important}}</style>
 <style>body{padding-bottom:0}</style>
 <style>@media (max-width: 700px){.cf ol{gap:10px !important}.cf li{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:center;padding:14px 16px !important}.cf li>div:first-child{grid-row:span 2}.cf li>div:nth-child(2){margin-top:0 !important}.cf li>div:nth-child(3){margin-top:2px !important;font-size:14px !important}}</style>
 </head>
@@ -34,30 +34,33 @@ a{color:#1c6fb5}a:hover{color:#0b2340}
 
   <!-- Topo -->
   <header style="background: #ffffff; border-bottom: 1px solid #e3e9f1">
-    <div style="max-width: 1080px; margin: 0 auto; padding: 10px 20px; display: flex; justify-content: center">
-      <a href="../index.html" aria-label="Water Turismo — página inicial"><img src="../logo-sm.png" alt="Water Turismo" width="47" height="60" style="height: 60px; width: auto; display: block"></a>
+    <div style="max-width: 1080px; margin: 0 auto; padding: 8px 20px; display: flex; justify-content: center">
+      <a href="../index.html" aria-label="Water Turismo — página inicial"><img src="../logo-sm.png" alt="Water Turismo" width="31" height="40" style="height: 40px; width: auto; display: block"></a>
     </div>
   </header>
 
   <!-- Abertura -->
-  <section style="max-width: 680px; margin: 0 auto; padding: clamp(32px, 6vw, 52px) 20px 20px; text-align: center">
-    <div style="font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: #b35a00">Visto americano · Análise gratuita do perfil</div>
-    <h1 style="margin: 12px 0 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(30px, 5.5vw, 44px); line-height: 1.1; color: #0b2340">Vai solicitar seu visto americano?</h1>
-    <p style="margin: 14px auto 0; font-size: 17px; line-height: 1.6; color: #44525f; max-width: 540px">Responda algumas perguntas rápidas sobre você e sua família (cerca de 3 minutos). Nosso especialista analisa o seu perfil e retorna com uma orientação personalizada pelo WhatsApp.</p>
+  <section style="max-width: 640px; margin: 0 auto; padding: clamp(24px, 4.5vw, 40px) 20px 24px; text-align: center">
+    <div style="font-size: 11.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: #9a7638">Assessoria especializada · Visto americano</div>
+    <h1 style="margin: 12px 0 0; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(28px, 5vw, 42px); line-height: 1.12; letter-spacing: -.01em; color: #0b2340; text-wrap: balance">Vamos planejar sua conquista do visto americano?</h1>
+    <p style="margin: 14px auto 0; font-size: 16.5px; line-height: 1.65; color: #4f5d6b; max-width: 520px">Responda a algumas perguntas sobre sua viagem e seu perfil. Nossa equipe analisará suas informações e entrará em contato pelo WhatsApp com uma orientação personalizada.</p>
   </section>
 
   <!-- Análise -->
   <section id="contratar" style="max-width: 680px; margin: 0 auto; padding: 0 20px 20px">
-    <div id="q-quiz" style="background: #ffffff; border: 1px solid #e3e9f1; border-radius: 22px; padding: clamp(22px, 4vw, 36px)">
-        <div aria-hidden="true" style="display: flex; gap: 6px; background: #e3e9f1; border-radius: 4px; overflow: hidden"><span id="q-barra" style="display: block; height: 4px; width: 0; border-radius: 4px; background: #e8892a; transition: width .25s ease"></span></div>
-        <div style="display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 14px"><span style="color: #b35a00; font-weight: 700"><span id="q-parte">Parte 1 de 4 · Sua viagem</span></span><span style="color: #4a5868"><span id="q-cont"></span></span></div>
-        <h3 id="q-h" tabindex="-1" style="margin: 20px 0 6px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(23px, 3.2vw, 29px); line-height: 1.2; color: #0b2340; outline: none"><span id="q-titulo"></span></h3>
-        <p style="margin: 0 0 18px; font-size: 15px; color: #4a5868"><span id="q-sub"></span></p>
+    <div id="q-quiz" style="background: #ffffff; border: 1px solid #e9eef4; border-radius: 22px; padding: clamp(24px, 4.5vw, 40px); box-shadow: 0 24px 48px -32px rgba(11,35,64,.25)">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span id="q-parte" style="font-size: 11.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #9a7638">Sua viagem</span>
+          <span id="q-cont" style="font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 600; color: #0b2340; font-variant-numeric: tabular-nums; letter-spacing: .04em">01 / 15</span>
+        </div>
+        <div aria-hidden="true" style="margin-top: 12px; height: 2px; background: #edf1f6; border-radius: 2px; overflow: hidden"><span id="q-barra" style="display: block; height: 2px; width: 0; background: #0b2340; transition: width .35s ease"></span></div>
+        <h3 id="q-h" tabindex="-1" style="margin: 26px 0 8px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(23px, 3.2vw, 29px); line-height: 1.2; color: #0b2340; outline: none"><span id="q-titulo"></span></h3>
+        <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.55; color: #5b6976"><span id="q-sub"></span></p>
         <div id="q-escolha">
-          <div id="q-ops" role="group" aria-labelledby="q-h" style="display: flex; flex-direction: column; gap: 10px"></div>
+          <div id="q-ops" role="group" aria-labelledby="q-h" style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px"></div>
           <div id="q-varios" hidden>
             <p class="err" id="q-errvarios" hidden style="margin: 6px 0 0; font-size: 14px; font-weight: 500; color: #b3261e">Marque pelo menos uma opção.</p>
-            <div style="margin-top: 18px"><button type="button" id="q-continuar-varios" style="font: inherit; cursor: pointer; width: 100%; background: #e8892a; color: #0b2340; border: 0; font-weight: 700; font-size: 17px; letter-spacing: .03em; padding: 18px 28px; border-radius: 999px; min-height: 56px">Continuar</button></div>
+            <div style="margin-top: 18px"><button type="button" id="q-continuar-varios" style="font: inherit; cursor: pointer; width: 100%; background: #0b2340; color: #ffffff; border: 0; font-weight: 700; font-size: 16px; letter-spacing: .04em; padding: 18px 28px; box-shadow: inset 0 -2px 0 rgba(214,189,138,.6); border-radius: 999px; min-height: 56px">Continuar</button></div>
           </div>
         </div>
         <div id="q-qtd" hidden>
@@ -72,7 +75,7 @@ a{color:#1c6fb5}a:hover{color:#0b2340}
             </div>
           </div>
           <p class="err" id="q-errqtd" hidden style="margin: 6px 0 0; font-size: 14px; font-weight: 500; color: #b3261e">Informe pelo menos 1 pessoa.</p>
-          <div style="margin-top: 20px"><button type="button" id="q-continuar" style="font: inherit; cursor: pointer; width: 100%; background: #e8892a; color: #0b2340; border: 0; font-weight: 700; font-size: 17px; letter-spacing: .03em; padding: 18px 28px; border-radius: 999px; min-height: 56px">Continuar</button></div>
+          <div style="margin-top: 20px"><button type="button" id="q-continuar" style="font: inherit; cursor: pointer; width: 100%; background: #0b2340; color: #ffffff; border: 0; font-weight: 700; font-size: 16px; letter-spacing: .04em; padding: 18px 28px; box-shadow: inset 0 -2px 0 rgba(214,189,138,.6); border-radius: 999px; min-height: 56px">Continuar</button></div>
         </div>
         <form id="form-visto" novalidate hidden style="position: relative">
           <input type="text" name="site_web" id="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
@@ -102,7 +105,7 @@ a{color:#1c6fb5}a:hover{color:#0b2340}
               <p class="err" data-err="consent" hidden style="margin: 6px 0 0; font-size: 14px; font-weight: 500; color: #b3261e">É preciso autorizar o contato para continuar.</p>
             </div>
           </div>
-          <div style="margin-top: 20px"><button type="submit" id="q-enviar" style="font: inherit; cursor: pointer; width: 100%; background: #e8892a; color: #0b2340; border: 0; font-weight: 700; font-size: 17px; letter-spacing: .03em; padding: 18px 28px; border-radius: 999px; min-height: 56px">Enviar minhas respostas</button></div>
+          <div style="margin-top: 20px"><button type="submit" id="q-enviar" style="font: inherit; cursor: pointer; width: 100%; background: #0b2340; color: #ffffff; border: 0; font-weight: 700; font-size: 16px; letter-spacing: .04em; padding: 18px 28px; box-shadow: inset 0 -2px 0 rgba(214,189,138,.6); border-radius: 999px; min-height: 56px">Enviar minhas respostas</button></div>
         </form>
         <div style="margin-top: 12px; min-height: 44px"><button type="button" id="q-voltar" hidden style="font: inherit; cursor: pointer; background: none; border: 0; color: #1c6fb5; font-size: 15px; font-weight: 500; padding: 10px 4px; min-height: 44px">← Voltar</button></div>
     </div>
@@ -170,20 +173,20 @@ var ENDPOINT_VISTO = 'https://hswthvjlfmnihbtjgeaw.supabase.co/functions/v1/lp-l
   if (!$('q-quiz')) return;
   var dig = function (s) { return String(s || '').replace(/\D/g, ''); };
   var st = { atual: ETAPAS[0].id, hist: [], resp: {}, B: 1, N: 0, qtdTocada: false };
-  var OPT = "font: inherit; cursor: pointer; width: 100%; text-align: left; min-height: 58px; padding: 15px 18px; border-radius: 14px; display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.4; color: #14202e", DOT = "width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box";
+  var OPT = "font: inherit; cursor: pointer; width: 100%; text-align: left; min-height: 56px; padding: 15px 18px; border-radius: 12px; display: flex; align-items: center; gap: 14px; font-size: 16px; line-height: 1.4; color: #14202e; transition: border-color .15s, background .15s", DOT = "width: 20px; height: 20px; flex-shrink: 0; box-sizing: border-box; transition: all .15s";
   var etapa = function (id) { return ETAPAS.filter(function (e) { return e.id === id; })[0]; };
   function marcado(e, j) { return e.tipo === 'varios' ? (st.resp[e.id] || []).indexOf(j) >= 0 : st.resp[e.id] === j; }
   function pintar(e) {
     document.querySelectorAll('#q-ops button').forEach(function (b) {
       var on = marcado(e, +b.dataset.o);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.borderColor = on ? '#e8892a' : '#e3e9f1'; b.style.background = on ? '#fff4e8' : '#ffffff';
-      var d = b.querySelector('span'); d.style.borderColor = on ? '#e8892a' : '#9fb2c8'; d.style.background = on ? '#e8892a' : '#ffffff';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.borderColor = on ? '#0b2340' : '#e6ebf1'; b.style.background = on ? '#f6f8fb' : '#ffffff'; b.style.fontWeight = on ? '600' : '400';
+      var d = b.querySelector('span'); d.style.borderColor = on ? '#0b2340' : '#b9c6d4'; d.style.background = on ? '#0b2340' : '#ffffff'; d.style.boxShadow = on ? 'inset 0 0 0 4px #ffffff' : 'none';
     });
   }
   function mostrar(foco) {
     var e = etapa(st.atual), vis = visiveis(st.resp), pos = vis.indexOf(e);
-    $('q-parte').textContent = 'Parte ' + (e.parte + 1) + ' de 4 · ' + PARTES[e.parte];
-    $('q-cont').textContent = (pos + 1) + ' de ' + vis.length;
+    $('q-parte').textContent = PARTES[e.parte];
+    $('q-cont').textContent = String(pos + 1).padStart(2, '0') + ' / ' + String(vis.length).padStart(2, '0');
     $('q-barra').style.width = Math.round((pos / vis.length) * 100) + '%';
     $('q-titulo').textContent = e.q; $('q-sub').textContent = e.sub || ''; $('q-sub').parentNode.hidden = !e.sub;
     var escolha = e.tipo === 'um' || e.tipo === 'varios';
@@ -193,7 +196,7 @@ var ENDPOINT_VISTO = 'https://hswthvjlfmnihbtjgeaw.supabase.co/functions/v1/lp-l
     if (escolha) {
       var raio = e.tipo === 'varios' ? '6px' : '50%';
       $('q-ops').innerHTML = e.ops.map(function (o, j) {
-        return '<button type="button" aria-pressed="false" data-o="' + j + '" style="' + OPT + '; border: 1.5px solid #e3e9f1; background: #ffffff"><span aria-hidden="true" style="' + DOT + '; border-radius: ' + raio + '; border: 2px solid #9fb2c8; background: #ffffff"></span><span></span></button>';
+        return '<button type="button" class="q-op" aria-pressed="false" data-o="' + j + '" style="' + OPT + '; border: 1.5px solid #e6ebf1; background: #ffffff"><span aria-hidden="true" style="' + DOT + '; border-radius: ' + raio + '; border: 1.5px solid #b9c6d4; background: #ffffff"></span><span></span></button>';
       }).join('');
       $('q-ops').querySelectorAll('button').forEach(function (b) { b.lastChild.textContent = e.ops[+b.dataset.o]; b.addEventListener('click', function () { escolher(e, +b.dataset.o); }); });
       pintar(e);
