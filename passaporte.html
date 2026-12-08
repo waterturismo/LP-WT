@@ -24,6 +24,7 @@ a{color:#1c6fb5}a:hover{color:#0b2340}
 @media (max-width: 560px){.vgrid2 > div{grid-column: span 2 !important}}
   .aba{background:transparent;color:#4a5868}
   .aba[aria-selected="true"]{background:#ffffff;color:#0b2340;box-shadow:0 2px 8px rgba(11,35,64,.12)}
+  @media (max-width: 560px) { .p-preco { text-align: left !important; width: 100%; } }
 </style>
 <style>[hidden]{display:none !important}</style>
 </head>
@@ -89,36 +90,36 @@ a{color:#1c6fb5}a:hover{color:#0b2340}
 
   <!-- Contratar -->
   <section id="contratar" style="max-width: 860px; margin: 0 auto; padding: 56px 20px 72px">
-    <div style="font-size: 13px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #1c6fb5; margin-bottom: 10px">Contratação</div>
-    <h2 style="margin: 0 0 8px; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; color: #0b2340">Contrate a assessoria</h2>
-    <p style="margin: 0 0 28px; font-size: 17px; line-height: 1.6; color: #44525f">Informe quantos passaportes serão solicitados e o contato de quem está contratando. Você paga aqui mesmo, com Pix ou cartão, e já recebe o link para preencher os dados de cada pessoa.</p>
+    <h2 style="margin: 0 0 10px; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(28px, 3.6vw, 38px); line-height: 1.15; color: #0b2340">Contrate a assessoria</h2>
+    <p style="margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: #4a5868; max-width: 560px">Contrate sua assessoria para emissão de passaporte de forma simples e segura.</p>
 
-    <form id="form-pass" novalidate data-h="1" style="position: relative; background: #ffffff; border: 1px solid #e3e9f1; border-radius: 22px; padding: clamp(22px, 4vw, 36px); display: flex; flex-direction: column; gap: 28px">
+    <form id="form-pass" novalidate data-h="1" style="position: relative; background: #ffffff; border: 1px solid #e8edf3; border-radius: 22px; padding: clamp(24px, 4.5vw, 44px); display: flex; flex-direction: column; gap: 36px">
       <input type="text" name="site_web" id="site_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
       <fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
-        <legend style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; color: #0b2340; margin-bottom: 14px; padding: 0">1. Quantos passaportes?</legend>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px; border: 1px solid #e3e9f1; border-radius: 14px">
-          <div style="min-width: 0; flex: 1 1 200px">
-            <div style="font-weight: 700; font-size: 17px; color: #0b2340">Passaportes</div>
-            <div style="font-size: 14px; color: #4a5868; margin-top: 2px">R$ 130 por passaporte · a cada 4, o 5º é cortesia</div>
+        <legend style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; color: #0b2340; margin-bottom: 20px; padding: 0">Quantos passaportes?</legend>
+        <div class="p-escolha" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 32px">
+          <div style="display: flex; align-items: center; gap: 18px">
+            <button type="button" data-step="-1" aria-label="Diminuir quantidade" style="font: inherit; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #c9d6e5; background: #ffffff; color: #0b2340; font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center">−</button>
+            <span aria-live="polite" style="min-width: 48px; text-align: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: #0b2340"><span id="p-qtd">1</span></span>
+            <button type="button" data-step="1" aria-label="Aumentar quantidade" style="font: inherit; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #c9d6e5; background: #ffffff; color: #0b2340; font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center">+</button>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px">
-            <button type="button" data-step="-1" aria-label="Diminuir quantidade" style="font: inherit; cursor: pointer; width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid #c9d6e5; background: #ffffff; color: #0b2340; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center">−</button>
-            <span aria-live="polite" style="min-width: 32px; text-align: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 24px; color: #0b2340"><span id="p-qtd">1</span></span>
-            <button type="button" data-step="1" aria-label="Aumentar quantidade" style="font: inherit; cursor: pointer; width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid #c9d6e5; background: #ffffff; color: #0b2340; font-size: 22px; font-weight: 700; display: flex; align-items: center; justify-content: center">+</button>
+          <div class="p-preco" style="text-align: right">
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #8a6a2c">Total da assessoria</div>
+            <div id="p-total" style="font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(34px, 5vw, 44px); line-height: 1.1; color: #0b2340; margin-top: 4px"></div>
+            <div id="p-cort" style="font-size: 14px; color: #1d7a4a; font-weight: 600; margin-top: 4px" hidden></div>
           </div>
         </div>
-        <p class="err" data-err="qtd" hidden style="margin: 6px 0 0; font-size: 14px; font-weight: 500; color: #b3261e">Informe pelo menos 1 passaporte.</p>
-        <div style="margin-top: 18px; background: #fff4e8; border-radius: 14px; padding: 16px 20px">
-            <div id="p-linhas" style="font-size: 15px; line-height: 1.7; color: #44525f; white-space: pre-line"></div>
-            <div style="font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 26px; color: #0b2340; margin-top: 6px">Total: <span id="p-total"></span></div>
-            <div style="font-size: 13px; color: #4a5868; margin-top: 6px">Valor da assessoria.</div>
-            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #f3cfa5; font-size: 14px; line-height: 1.55; color: #0b2340"><strong>Taxa da Polícia Federal:</strong> R$ 257,25 por passaporte (<span id="p-taxa"></span> no total). Paga diretamente à Polícia Federal pela guia de recolhimento (GRU), à parte do valor da assessoria.</div>
+        <div id="p-linhas" hidden></div>
+        <p class="err" data-err="qtd" hidden style="margin: 10px 0 0; font-size: 14px; font-weight: 500; color: #b3261e">Informe pelo menos 1 passaporte.</p>
+        <p style="margin: 18px 0 0; font-size: 14px; color: #6b7886">A cada 4 passaportes contratados, o 5º é cortesia.</p>
+        <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid #edf1f5">
+          <div style="font-size: 15px; font-weight: 600; color: #0b2340">Taxa oficial da Polícia Federal</div>
+          <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: #4a5868">R$ 257,25 por passaporte. Pagamento realizado diretamente à Polícia Federal, por meio de GRU. Não está incluída no valor da assessoria.</p>
         </div>
       </fieldset>
 
       <fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
-        <legend style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; color: #0b2340; margin-bottom: 14px; padding: 0">2. Dados do contratante</legend>
+        <legend style="font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; color: #0b2340; margin-bottom: 14px; padding: 0">Dados do contratante</legend>
         <div class="vgrid2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
         <div style="grid-column: span 2; min-width: 0">
           <label for="v-nome" style="display: block; font-size: 14px; font-weight: 700; color: #0b2340; margin-bottom: 6px">Nome completo</label>
@@ -241,7 +242,7 @@ var ENDPOINT_PASSAPORTE = 'https://hswthvjlfmnihbtjgeaw.supabase.co/functions/v1
   function calc() { var c = Math.floor(q / 5), l = []; if (q) l.push(q + 'x passaporte · ' + brl(PRECO_PASSAPORTE * q)); if (c) l.push(c + ' cortesia' + (c > 1 ? 's' : '') + ' · − ' + brl(PRECO_PASSAPORTE * c)); return { cort: c, linhas: l.join('\n') || 'Nenhum passaporte', totalNum: (q - c) * PRECO_PASSAPORTE }; }
   var TAXA_PF = 257.25;
   function brl2(v) { return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function render() { $('p-qtd').textContent = q; var c = calc(); $('p-linhas').textContent = c.linhas; $('p-total').textContent = brl(c.totalNum); $('p-taxa').textContent = brl2(q * TAXA_PF); }
+  function render() { $('p-qtd').textContent = q; var c = calc(); $('p-linhas').textContent = c.linhas; $('p-total').textContent = brl(c.totalNum); if ($('p-taxa')) $('p-taxa').textContent = brl2(q * TAXA_PF); var pc = $('p-cort'); if (pc) { pc.hidden = !c.cort; pc.textContent = c.cort ? (c.cort + ' cortesia' + (c.cort > 1 ? 's' : '') + ' incluída' + (c.cort > 1 ? 's' : '')) : ''; } }
   document.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { q = Math.max(0, Math.min(30, q + (+b.dataset.step))); render(); }); });
   var masks = {
     cpf: function (v) { var d = dig(v).slice(0, 11); return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); },
