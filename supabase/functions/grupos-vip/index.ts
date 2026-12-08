@@ -3,6 +3,8 @@
 // e só então recebe o link do grupo. O contato vai para o Kommo com a etiqueta do grupo (contato existente pelo telefone
 // ganha a etiqueta; senão, contato novo). Se o Kommo falhar, a inscrição fica guardada e o link é entregue mesmo assim.
 // Os links e etiquetas ficam na tabela grupos_vip. Chamadas ao Kommo pelo semáforo/disjuntor compartilhado.
+// (08/12/2026) Cada inscrição também cria um lead no funil VENDAS 2, etapa "grupo de ofertas", com o canal de aquisição
+// Instagram (orgânico) e a etiqueta do grupo, ligado ao contato. Quem já tem lead criado por inscrição anterior não ganha outro.
 
 const ORIGENS = ["https://waterturismo.com.br", "https://www.waterturismo.com.br", "https://waterturismo.github.io"];
 const BANCO = () => ({ url: Deno.env.get("SUPABASE_URL")!, chave: Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")! });
@@ -43,6 +45,20 @@ function chaveTel(t: string) {
   if (d.length === 11 && d[2] === "9") d = d.slice(0, 2) + d.slice(3);
   return d.length === 10 ? d : null;
 }
+const FUNIL_VENDAS_2 = 13389708, ETAPA_GRUPO_OFERTAS = 103287752;
+const CAMPO_CANAL = 1043945, CANAL_INSTAGRAM_ORGANICO = 1013967;
+const REGIAO: Record<string, string> = { goias: "Goiânia e região", para: "Marabá e região", internacional: "Viagens internacionais" };
+
+/** Lead no VENDAS 2 › grupo de ofertas, ligado ao contato. Devolve o id. */
+async function criarLead(contato: number, nome: string, slug: string, etiqueta: string): Promise<number | null> {
+  const r = await kommo<{ _embedded: { leads: { id: number }[] } }>("/leads", { method: "POST", body: JSON.stringify([{
+    name: `Grupo VIP ${REGIAO[slug] ?? slug} – ${nome}`.slice(0, 250), pipeline_id: FUNIL_VENDAS_2, status_id: ETAPA_GRUPO_OFERTAS,
+    custom_fields_values: [{ field_id: CAMPO_CANAL, values: [{ enum_id: CANAL_INSTAGRAM_ORGANICO }] }],
+    _embedded: { contacts: [{ id: contato }], tags: [{ name: etiqueta }] },
+  }]) });
+  return r?._embedded.leads[0]?.id ?? null;
+}
+
 type Contato = { id: number; custom_fields_values?: { field_code?: string | null; values: { value: string }[] }[] | null };
 
 /** Contato existente pelo telefone ganha a etiqueta; senão, cria o contato com a etiqueta. Devolve o id. */
@@ -92,6 +108,13 @@ Deno.serve(async (req) => {
   try {
     const id = await registrarNoKommo(nome, tel, g.etiqueta);
     if (id && ins?.id) await banco(`grupos_vip_inscricoes?id=eq.${ins.id}`, { method: "PATCH", body: JSON.stringify({ kommo_contato_id: id }) }).catch(() => null);
+    if (id) {
+      const ja = await banco<{ kommo_lead_id: number }[]>(`grupos_vip_inscricoes?telefone=eq.${tel}&kommo_lead_id=not.is.null&select=kommo_lead_id&limit=1`).catch(() => []) ?? [];
+      if (!ja.length) {
+        const lead = await criarLead(id, nome, g.slug, g.etiqueta);
+        if (lead && ins?.id) await banco(`grupos_vip_inscricoes?id=eq.${ins.id}`, { method: "PATCH", body: JSON.stringify({ kommo_lead_id: lead }) }).catch(() => null);
+      }
+    }
   } catch (e) {
     console.error("[grupos-vip] Kommo", String(e).slice(0, 160)); // inscrição guardada; o link é entregue mesmo assim
   }
