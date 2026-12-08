@@ -96,6 +96,7 @@
   .gerr:empty{display:none}
   .gbtn{min-height:48px;border:0;border-radius:12px;background:linear-gradient(90deg,#c9a24a,#e9cf9b);color:#0b2340;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
   .gbtn:disabled{opacity:.7;cursor:progress}
+  .glink{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:0 14px}
   .gok{margin:0;font-size:14px;color:#e9cf9b;line-height:1.5}
   @media (prefers-reduced-motion:reduce){.grupos{animation:none}.vip .seta{transition:none}}
 </style>
@@ -171,7 +172,7 @@ document.querySelectorAll('.gwrap').forEach(function(w){
     btn.disabled=true;btn.textContent='Enviando…';err.textContent='';
     fetch(URL_GRUPOS,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grupo:b.dataset.grupo,nome:nome,telefone:t,site_web:f.site_web.value})})
       .then(function(r){return r.json().catch(function(){return{ok:false}})})
-      .then(function(r){if(r.ok&&r.link){btn.textContent='Abrindo o grupo…';location.href=r.link;return}
+      .then(function(r){if(r.ok&&r.link&&/^https:\/\/chat\.whatsapp\.com\//.test(r.link)){f.innerHTML='<p class="gok">Pronto! Abrindo o grupo no WhatsApp…</p><a class="gbtn glink" target="_self">Se não abrir, toque aqui para entrar</a>';f.querySelector('.glink').href=r.link;location.href=r.link;return}
         if(r.ok){f.innerHTML='<p class="gok">Recebemos seus dados! Em breve enviaremos o link do grupo pelo seu WhatsApp.</p>';return}
         btn.disabled=false;btn.textContent='Entrar no grupo';err.textContent=r.erro||'Não foi possível agora. Tente de novo em instantes.'})
       .catch(function(){btn.disabled=false;btn.textContent='Entrar no grupo';err.textContent='Sem conexão. Confira a internet e tente de novo.'})});
