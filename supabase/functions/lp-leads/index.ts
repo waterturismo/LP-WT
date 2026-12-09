@@ -3,6 +3,7 @@
 // v18: passaporte a R$ 130 com Pix (Asaas) + cartão (InfinitePay); e-mail só depois do pagamento; Fornecedor = Passaporte e Total de Pax no lead.
 // v19: semáforo/disjuntor do Kommo em todas as chamadas; se o Kommo estiver fora, o pedido fica na fila (kommo_fila),
 //      o passaporte já mostra Pix/cartão (cobrança com lead 0) e o lead é criado depois, ligado à cobrança.
+// v20: contagem de cliques da bio também em Planejar, Falar com especialista e grupos VIP.
 // O token do Kommo fica no segredo KOMMO_TOKEN do Supabase — nunca no site.
 
 const KOMMO_SUBDOMINIO = Deno.env.get("KOMMO_SUBDOMINIO") ?? "waterturismo";
