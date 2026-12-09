@@ -6,6 +6,8 @@
 // v20: contagem de cliques da bio também em Planejar, Falar com especialista e grupos VIP.
 // v21: lead novo do site marca "Canal de aquisição" sozinho: Site (LP), ou Instagram (orgânico) se veio da bio (análise de visto).
 //      Sai a busca do campo "Origem" (não existe no Kommo; era uma chamada à toa por pedido).
+// v22: Pix do passaporte pelo QR Code estático do Asaas (mesmo modelo das cobranças do Kommo desde 05/12): não cria cliente
+//      nem cobrança no Asaas; o pagamento é reconhecido pelo pixQrCodeId no aviso que vai para o HUB.
 // O token do Kommo fica no segredo KOMMO_TOKEN do Supabase — nunca no site.
 
 const KOMMO_SUBDOMINIO = Deno.env.get("KOMMO_SUBDOMINIO") ?? "waterturismo";
@@ -27,6 +29,8 @@ const PLANOS: Record<string, number> = { Essencial: 250, Superior: 400, Luxo: 60
 const normalizar = (t: string) =>
   t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const digitos = (s: unknown) => String(s ?? "").replace(/\D/g, "");
+/** Só ASCII (o Asaas recusa acentos e "·" na descrição/referência do QR Code). */
+const ascii = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/·/g, "-").replace(/[^\x20-\x7E]/g, "").replace(/\s+/g, " ").trim();
 const txt = (s: unknown, max = 200) => String(s ?? "").trim().slice(0, max);
 const brl = (v: number) => "R$ " + v.toLocaleString("pt-BR", { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
 const nomeOk = (s: string) => s.split(/\s+/).filter(Boolean).length >= 2 && s.length <= 120;
@@ -215,22 +219,20 @@ async function criarCobranca(leadId: number, valor: number, p: { nome: string; e
   const c = await cfgAsaas();
   if (c && valor >= 5) {
     try {
-      const cpf = digitos(p.cpf);
-      const achado = await asaas<{ data?: { id: string; notificationDisabled?: boolean }[] }>(c, "GET", `/customers?cpfCnpj=${cpf}&limit=1`);
-      const ja = achado.data?.[0];
-      // Cliente já cadastrado: desliga as notificações do Asaas (e-mail/SMS têm custo por cobrança paga). Quem fala com o cliente é a Water.
-      if (ja?.id && ja.notificationDisabled !== true) await asaas(c, "POST", `/customers/${ja.id}`, { notificationDisabled: true }).catch(() => null);
-      const cliente = ja?.id ?? (await asaas<{ id: string }>(c, "POST", "/customers", {
-        name: p.nome, cpfCnpj: cpf, ...(p.email ? { email: p.email } : {}), mobilePhone: digitos(p.telefone).replace(/^55(?=\d{10,11}$)/, ""), notificationDisabled: true,
-      })).id;
-      const amanha = new Date(Date.now() - 3 * 3600 * 1000 + 24 * 3600 * 1000).toISOString().slice(0, 10);
-      const pag = await asaas<{ id: string }>(c, "POST", "/payments", {
-        customer: cliente, billingType: "PIX", value: valor, dueDate: amanha,
-        description: "Water Turismo · Assessoria Passaporte", externalReference: `${leadId ? `Lead ${leadId}` : `Pedido ${orderNsu}`} · ${p.titulo}`.slice(0, 100),
+      const chaves = await asaas<{ data?: { key?: string; status?: string }[] }>(c, "GET", "/pix/addressKeys?status=ACTIVE&limit=10");
+      const addressKey = (chaves.data ?? []).find((x) => x.key && (!x.status || x.status === "ACTIVE"))?.key;
+      if (!addressKey) throw new Error("nenhuma chave Pix ativa no Asaas");
+      const exp = new Date(Date.now() - 3 * 3600 * 1000 + 24 * 3600 * 1000).toISOString().slice(0, 19).replace("T", " ");
+      const qr = await asaas<{ id?: string; payload?: string; encodedImage?: string }>(c, "POST", "/pix/qrCodes/static", {
+        addressKey, value: valor, format: "ALL", expirationDate: exp, allowsMultiplePayments: false,
+        description: ascii(`${p.nome.split(" ")[0]} - Passaporte Water Turismo`).slice(0, 37),
+        externalReference: ascii(`${leadId ? `Lead ${leadId}` : `Pedido ${orderNsu}`} - ${p.nome}`).slice(0, 100),
       });
-      const qr = await asaas<{ payload?: string; encodedImage?: string }>(c, "GET", `/payments/${pag.id}/pixQrCode`);
-      if (!qr.payload || !qr.encodedImage) throw new Error("Asaas não devolveu o QR Code");
-      pix = { pedido: pag.id, qr: qr.payload, img: qr.encodedImage };
+      if (!qr.id || !qr.payload) throw new Error("Asaas não devolveu o QR Code");
+      let payload = qr.payload;
+      if (!payload.startsWith("000201")) { try { const dec = atob(payload); if (dec.startsWith("000201")) payload = dec; } catch { /* mantém */ } }
+      if (!qr.encodedImage) throw new Error("Asaas não devolveu a imagem do QR Code");
+      pix = { pedido: qr.id, qr: payload, img: qr.encodedImage };
     } catch (e) { falhas.push(`Pix: ${String(e).slice(0, 160)}`); }
   }
   let cartao: string | null = null;
@@ -240,7 +242,7 @@ async function criarCobranca(leadId: number, valor: number, p: { nome: string; e
   const expira = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
   await banco("cobrancas", { method: "POST", body: JSON.stringify({
     kommo_lead_id: leadId, valor_centavos: Math.round(valor * 100), order_nsu: orderNsu, origem: "site", cliente_nome: p.nome, expira_em: expira,
-    asaas_id: pix?.pedido ?? null, pix_payload: pix?.qr ?? null, pix_imagem: pix?.img ?? null, checkout_url: cartao, servico: "Assessoria Passaporte",
+    asaas_qr_id: pix?.pedido ?? null, pix_payload: pix?.qr ?? null, pix_imagem: pix?.img ?? null, checkout_url: cartao, servico: "Assessoria Passaporte",
     erro: falhas.length ? falhas.join(" | ").slice(0, 300) : (pedido ? `aguardando lead (${pedido})` : null),
   }) }).catch((e) => console.error("[lp-leads] registrar cobrança", leadId, String(e).slice(0, 200)));
   if (leadId) await kommo(`/leads/${leadId}`, { method: "PATCH", body: JSON.stringify({ custom_fields_values: [
@@ -251,14 +253,16 @@ async function criarCobranca(leadId: number, valor: number, p: { nome: string; e
 
 // A tela do Pix pergunta se já foi pago: primeiro no banco (o HUB marca ao receber o aviso), depois direto no Asaas.
 async function pixPago(id: string): Promise<boolean> {
-  if (!/^pay_[A-Za-z0-9]{4,40}$/.test(id)) return false;
-  const l = await banco<{ situacao: string }[]>(`cobrancas?asaas_id=eq.${id}&select=situacao`).catch(() => []);
+  const antigo = /^pay_[A-Za-z0-9_]{4,60}$/.test(id);
+  if (!antigo && !/^[A-Za-z0-9_-]{6,80}$/.test(id)) return false;
+  const l = await banco<{ situacao: string }[]>(`cobrancas?${antigo ? "asaas_id" : "asaas_qr_id"}=eq.${encodeURIComponent(id)}&select=situacao`).catch(() => []);
   if (l?.[0]?.situacao === "pago") return true;
   if (!l?.length) return false; // só responde por cobranças criadas pelo site
   const c = await cfgAsaas();
   if (!c) return false;
-  const p = await asaas<{ status?: string }>(c, "GET", `/payments/${id}`);
-  return p.status === "RECEIVED" || p.status === "CONFIRMED";
+  if (antigo) { const p = await asaas<{ status?: string }>(c, "GET", `/payments/${id}`); return p.status === "RECEIVED" || p.status === "CONFIRMED"; }
+  const r = await asaas<{ data?: { status?: string }[] }>(c, "GET", `/payments?pixQrCodeId=${encodeURIComponent(id)}&limit=10`);
+  return (r.data ?? []).some((p) => p.status === "RECEIVED" || p.status === "CONFIRMED");
 }
 
 // Lead de visto ainda aberto (nem ganho 142 nem perdido 143) desse contato, para reaproveitar em vez de duplicar.
@@ -514,7 +518,7 @@ Deno.serve(async (req: Request) => {
   // A tela do Pix pergunta de tempos em tempos se o pagamento já caiu.
   if (b.acao === "status_pix") {
     if (excedeuConsultas(ip)) return json({ ok: false, erro: "limite" }, 429, h);
-    try { return json({ ok: true, pago: await pixPago(txt(b.pedido, 64)) }, 200, h); }
+    try { return json({ ok: true, pago: await pixPago(txt(b.pedido, 80)) }, 200, h); }
     catch (e) { console.error("[lp-leads] status pix", String(e).slice(0, 200)); return json({ ok: true, pago: false }, 200, h); }
   }
   // Fila (kommo-fila): cria o lead de um pedido que chegou com o Kommo fora e liga a cobrança a ele.
