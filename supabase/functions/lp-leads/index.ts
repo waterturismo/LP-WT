@@ -4,6 +4,8 @@
 // v19: semáforo/disjuntor do Kommo em todas as chamadas; se o Kommo estiver fora, o pedido fica na fila (kommo_fila),
 //      o passaporte já mostra Pix/cartão (cobrança com lead 0) e o lead é criado depois, ligado à cobrança.
 // v20: contagem de cliques da bio também em Planejar, Falar com especialista e grupos VIP.
+// v21: lead novo do site marca "Canal de aquisição" sozinho: Site (LP), ou Instagram (orgânico) se veio da bio (análise de visto).
+//      Sai a busca do campo "Origem" (não existe no Kommo; era uma chamada à toa por pedido).
 // O token do Kommo fica no segredo KOMMO_TOKEN do Supabase — nunca no site.
 
 const KOMMO_SUBDOMINIO = Deno.env.get("KOMMO_SUBDOMINIO") ?? "waterturismo";
@@ -89,14 +91,8 @@ async function etapaDestino(nomeEtapa = ETAPA) {
   if (!etapa) throw new Error(`Etapa "${ETAPA}" não encontrada em "${FUNIL}"`);
   return { pipeline_id: funil.id, status_id: etapa.id };
 }
-async function campoOrigem() {
-  const r = await kommo<{ _embedded: { custom_fields: Campo[] } }>("/leads/custom_fields?limit=250");
-  const c = r?._embedded.custom_fields.find((x) => normalizar(x.name) === "origem");
-  if (!c) return null;
-  if (["text", "textarea"].includes(c.type)) return { field_id: c.id, values: [{ value: ORIGEM }] };
-  const op = c.enums?.find((e) => normalizar(e.value) === normalizar(ORIGEM));
-  return op ? { field_id: c.id, values: [{ enum_id: op.id }] } : null;
-}
+// Canal de aquisição (campo do lead): Site (LP) por padrão; Instagram (orgânico) quando a pessoa veio da bio.
+const CAMPO_CANAL = 1043945, CANAL_SITE = 1013965, CANAL_INSTAGRAM = 1013967;
 function chaveTel(t: string) {
   let d = digitos(t);
   if (d.length >= 12 && d.startsWith("55")) d = d.slice(2);
@@ -416,7 +412,7 @@ const json = (corpo: unknown, status: number, h: Record<string, string>) =>
 
 /** Cria (ou reaproveita) o lead no Kommo para um pedido do site. Lança erro se o Kommo não responder. */
 async function registrarNoKommo(p: Pedido, analise: unknown, ua: string, atraso?: string): Promise<{ leadId: number; reaproveitado: boolean; existente: boolean }> {
-    const [destino, origemCampo, existente] = await Promise.all([etapaDestino(p.tipo === "visto" ? ETAPA_VISTO : ETAPA), campoOrigem(), contatoExistente(p.telefone)]);
+    const [destino, existente] = await Promise.all([etapaDestino(p.tipo === "visto" ? ETAPA_VISTO : ETAPA), contatoExistente(p.telefone)]);
     // Visto: se o contato já tem um lead de visto aberto, a nova análise entra nele como nota (sem criar outro lead).
     if (p.tipo === "visto" && existente) {
       const aberto = await leadVistoAberto(existente.id).catch((e) => { console.error("[lp-leads] busca lead aberto", String(e).slice(0, 200)); return null; });
@@ -457,8 +453,8 @@ async function registrarNoKommo(p: Pedido, analise: unknown, ua: string, atraso?
           { field_id: CAMPO_CONTRATO_NOME, values: [{ value: p.nome }] },
           ...(p.cpf ? [{ field_id: CAMPO_CONTRATO_CPF, values: [{ value: p.cpf }] }] : []),
         ] : [];
-        const todos = [...(origemCampo ? [origemCampo] : []), ...extras];
-        return todos.length ? { custom_fields_values: todos } : {};
+        const canal = { field_id: CAMPO_CANAL, values: [{ enum_id: veioDaBio(analise) ? CANAL_INSTAGRAM : CANAL_SITE }] };
+        return { custom_fields_values: [canal, ...extras] };
       })(),
       _embedded: {
         tags: [{ name: ORIGEM }, { name: p.etiqueta }, ...(existente ? [{ name: "Contato já existia no Kommo" }] : [])],
