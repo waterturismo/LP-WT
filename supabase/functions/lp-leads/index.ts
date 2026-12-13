@@ -8,6 +8,7 @@
 //      Sai a busca do campo "Origem" (não existe no Kommo; era uma chamada à toa por pedido).
 // v22: Pix do passaporte pelo QR Code estático do Asaas (mesmo modelo das cobranças do Kommo desde 05/12): não cria cliente
 //      nem cobrança no Asaas; o pagamento é reconhecido pelo pixQrCodeId no aviso que vai para o HUB.
+// v23: assessoria de passaporte a R$ 170 por pessoa (a cada 5, 1 cortesia), igual à página publicada em 13/12/2026.
 // O token do Kommo fica no segredo KOMMO_TOKEN do Supabase — nunca no site.
 
 const KOMMO_SUBDOMINIO = Deno.env.get("KOMMO_SUBDOMINIO") ?? "waterturismo";
