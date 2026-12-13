@@ -96,7 +96,7 @@ button:focus-visible,a.btn:focus-visible,select:focus-visible,input:focus-visibl
   function pa() {
     var q = Math.max(1, Math.min(30, parseInt($('pqtd').value, 10) || 1)), c = Math.floor(q / 5);
     var link = base + 'passaporte.html?qtd=' + q + '#contratar';
-    $('p-link').value = link; $('p-resumo').textContent = q + ' passaporte' + (q > 1 ? 's' : '') + (c ? ' (' + c + ' cortesia' + (c > 1 ? 's' : '') + ')' : '') + ' · total ' + brl((q - c) * 120);
+    $('p-link').value = link; $('p-resumo').textContent = q + ' passaporte' + (q > 1 ? 's' : '') + (c ? ' (' + c + ' cortesia' + (c > 1 ? 's' : '') + ')' : '') + ' · total ' + brl((q - c) * 170);
     $('p-wa').href = wa('Olá! Segue o link para contratar a assessoria de passaporte (' + q + ' passaporte' + (q > 1 ? 's' : '') + '). É só preencher os dados do contratante: ' + link);
   }
   $('pqtd').addEventListener('input', pa);

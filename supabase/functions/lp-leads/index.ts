@@ -1,6 +1,6 @@
 // Recebe os formulários da LP Water Turismo (visto, passaporte, Viagem Programada)
 // e cria o lead no Kommo: funil VENDAS 1 — visto em PREPARAR PROPOSTA, os demais em RESERVA — com contato, etiquetas e nota.
-// v18: passaporte a R$ 130 com Pix (Asaas) + cartão (InfinitePay); e-mail só depois do pagamento; Fornecedor = Passaporte e Total de Pax no lead.
+// v18: passaporte (hoje R$ 170) com Pix (Asaas) + cartão (InfinitePay); e-mail só depois do pagamento; Fornecedor = Passaporte e Total de Pax no lead.
 // v19: semáforo/disjuntor do Kommo em todas as chamadas; se o Kommo estiver fora, o pedido fica na fila (kommo_fila),
 //      o passaporte já mostra Pix/cartão (cobrança com lead 0) e o lead é criado depois, ligado à cobrança.
 // v20: contagem de cliques da bio também em Planejar, Falar com especialista e grupos VIP.
@@ -21,7 +21,7 @@ const ORIGENS_PERMITIDAS = [
   "https://waterturismo.github.io",
 ];
 
-const PRECO_PASSAPORTE = 130;
+const PRECO_PASSAPORTE = 170;
 const TAXA_PF = 257.25;
 const PLANOS: Record<string, number> = { Essencial: 250, Superior: 400, Luxo: 600 };
 
