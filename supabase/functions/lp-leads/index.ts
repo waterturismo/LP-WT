@@ -9,6 +9,8 @@
 // v22: Pix do passaporte pelo QR Code estático do Asaas (mesmo modelo das cobranças do Kommo desde 05/12): não cria cliente
 //      nem cobrança no Asaas; o pagamento é reconhecido pelo pixQrCodeId no aviso que vai para o HUB.
 // v23: assessoria de passaporte a R$ 170 por pessoa (a cada 5, 1 cortesia), igual à página publicada em 13/12/2026.
+// v24: visto e passaporte com telefone que já existia no Kommo: o e-mail informado vai para esse contato
+//      (principal se não tinha nenhum; senão, entra como mais um).
 // O token do Kommo fica no segredo KOMMO_TOKEN do Supabase — nunca no site.
 
 const KOMMO_SUBDOMINIO = Deno.env.get("KOMMO_SUBDOMINIO") ?? "waterturismo";
@@ -169,6 +171,15 @@ async function atualizarContatoProgramada(id: number, email: string, endereco: R
     await kommo(`/contacts/${id}`, { method: "PATCH", body: JSON.stringify({ custom_fields_values: [{ field_code: "EMAIL", values: [{ value: email, enum_code: "WORK" }, ...outros] }] }) });
   }
   if (endereco.rua && endereco.cidade) await kommo(`/contacts/${id}`, { method: "PATCH", body: JSON.stringify({ custom_fields_values: [enderecoKommo(endereco)] }) });
+}
+/** Visto e passaporte: contato que já existia (mesmo telefone) recebe o e-mail informado — principal se não tinha nenhum; senão, mais um. */
+async function emailNoContatoExistente(c: ContatoBusca, email: string) {
+  if (!emailOk(email)) return;
+  const lista = ((c.custom_fields_values ?? []).find((f) => f.field_code === "EMAIL")?.values ?? []) as { value: string; enum_code?: string }[];
+  if (lista.some((v) => String(v.value ?? "").trim().toLowerCase() === email)) return;
+  const valores = lista.length ? [...lista.map((v) => ({ value: v.value, enum_code: v.enum_code ?? "OTHER" })), { value: email, enum_code: "OTHER" }] : [{ value: email, enum_code: "WORK" }];
+  await kommo(`/contacts/${c.id}`, { method: "PATCH", body: JSON.stringify({ custom_fields_values: [{ field_code: "EMAIL", values: valores }] }) });
+  console.log("[lp-leads] e-mail no contato existente", { contato: c.id, principal: !lista.length });
 }
 /** Avisa o HUB para gerar e enviar o contrato da Viagem Programada (mesma senha interna do receptor do Kommo). */
 async function avisarHubContrato(leadId: number) {
@@ -418,6 +429,9 @@ const json = (corpo: unknown, status: number, h: Record<string, string>) =>
 /** Cria (ou reaproveita) o lead no Kommo para um pedido do site. Lança erro se o Kommo não responder. */
 async function registrarNoKommo(p: Pedido, analise: unknown, ua: string, atraso?: string): Promise<{ leadId: number; reaproveitado: boolean; existente: boolean }> {
     const [destino, existente] = await Promise.all([etapaDestino(p.tipo === "visto" ? ETAPA_VISTO : ETAPA), contatoExistente(p.telefone)]);
+    // Visto e passaporte: o e-mail informado vai para o contato que já existia com esse telefone.
+    if (existente && p.email && (p.tipo === "visto" || p.tipo === "passaporte"))
+      await emailNoContatoExistente(existente, p.email).catch((e) => console.error("[lp-leads] e-mail contato", existente.id, String(e).slice(0, 200)));
     // Visto: se o contato já tem um lead de visto aberto, a nova análise entra nele como nota (sem criar outro lead).
     if (p.tipo === "visto" && existente) {
       const aberto = await leadVistoAberto(existente.id).catch((e) => { console.error("[lp-leads] busca lead aberto", String(e).slice(0, 200)); return null; });
